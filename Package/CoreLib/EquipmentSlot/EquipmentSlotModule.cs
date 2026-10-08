@@ -126,7 +126,7 @@ namespace CoreLib.Submodule.EquipmentSlot
             if (createPool)
             {
                 log.LogInfo($"Registering {typeof(T)} equipment slot prefab for pooling");
-                var poolBlock = API.DataBlocks.CreateRuntimeInstance<PooledObjectDataBlock>(CoreLibMod.modInfo.ModId);
+                var poolBlock = API.DataBlocks.CreateRuntimeInstance<EquipmentSlotDataBlock>(CoreLibMod.modInfo.ModId);
 
                 poolBlock.prefab = prefab;
                 poolBlock.name = $"{objectType}_pool";

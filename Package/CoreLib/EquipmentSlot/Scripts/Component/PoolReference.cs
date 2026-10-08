@@ -4,6 +4,6 @@ namespace CoreLib.Submodule.EquipmentSlot.Component
 {
     public class PoolReference : MonoBehaviour
     {
-        public DataBlockRef<PooledObjectDataBlock> poolRef;
+        public DataBlockRef<EquipmentSlotDataBlock> poolRef;
     }
 }
