@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
@@ -33,6 +34,14 @@ namespace CoreLib.Submodule.UserInterface
             foreach (RadioButtonUIElement button in buttons)
             {
                 button.SetIsPressed(button.buttonValue == value);
+            }
+        }
+        
+        public void UpdateUI(Func<int, bool> isActive)
+        {
+            foreach (RadioButtonUIElement button in buttons)
+            {
+                button.SetIsPressed(isActive(button.buttonValue));
             }
         }
     }
