@@ -251,8 +251,11 @@ namespace CoreLib.Submodule.Entity
                 itemAuthoring.requiredObjectsToCraft = workbenchDefinition.recipe;
             }
 
+            
+            var itemGuid = workbenchDefinition.itemID.GetGuid();
+            
             if (newEntityPrefab.TryGetComponent(out GhostAuthoringComponent ghost))
-                ghost.SetValue("prefabId", workbenchDefinition.itemID.GetGuid());
+                ghost.SetValue("prefabId", itemGuid.ToString("N"));
 
             var modCraftingAuthoring = newEntityPrefab.AddComponent<ModCraftingAuthoring>();
             modCraftingAuthoring.craftingType = CraftingType.Simple;
@@ -277,7 +280,8 @@ namespace CoreLib.Submodule.Entity
             var supportsCoreLib = newEntityPrefab.AddComponent<SupportsCoreLib>();
             supportsCoreLib.bindToRootWorkbench = workbenchDefinition.bindToRootWorkbench;
 
-            var authorBlock = API.DataBlocks.CreateRuntimeInstance<EntityAuthoringDataBlock>(CoreLibMod.modInfo.ModId);
+            var address = new DataBlockAddress(itemGuid);
+            var authorBlock = API.DataBlocks.CreateRuntimeInstance<EntityAuthoringDataBlock>(CoreLibMod.modInfo.ModId, address);
             authorBlock.prefab = newEntityPrefab;
             authorBlock.name = workbenchDefinition.itemID.Replace(":", "_");
             

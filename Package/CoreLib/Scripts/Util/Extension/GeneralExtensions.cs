@@ -47,30 +47,15 @@ namespace CoreLib.Util.Extension
         #region String and GUID Utilities
 
         /// Generates a deterministic globally unique identifier (GUID) from a given input string.
-        /// <param name="objectId">
-        /// A string value used to compute the GUID. The input is hashed via MD5 to produce a unique, consistent identifier.
-        /// </param>
-        /// <returns>
-        /// A 32-character lowercase hexadecimal string representing the generated GUID (without dashes).
-        /// </returns>
-        /// <remarks>
-        /// This method ensures stable GUID generation for any string input, making it suitable for mapping
-        /// between string-based identifiers and unique object references.
-        /// </remarks>
-        /// <example>
-        /// <code>
-        /// string guid = "CoreLib.Audio".GetGuid();
-        /// Debug.Log(guid); // Outputs a consistent unique ID string for "CoreLib.Audio"
-        /// </code>
-        /// </example>
+        /// <param name="objectId">A string value used to compute the GUID.</param>
+        /// <returns>Result GUID</returns>
         /// <seealso cref="System.Guid"/>
         /// <seealso cref="System.Security.Cryptography.MD5"/>
-        public static string GetGuid(this string objectId)
+        public static Guid GetGuid(this string objectId)
         {
             using var md5 = MD5.Create();
             byte[] hash = md5.ComputeHash(Encoding.UTF8.GetBytes(objectId));
-            var result = new Guid(hash);
-            return result.ToString("N");
+            return new Guid(hash);
         }
 
         #endregion
