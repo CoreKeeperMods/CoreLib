@@ -257,7 +257,7 @@ namespace CoreLib.Submodule.ControlMapping
             modCategoryLayout = ScriptableObject.CreateInstance<ControlMapping_CategoryLayoutData>();
             modCategoryLayout.name = "MappingLayoutData_Mods";
             LocalizedString catName = $"ControlMapper/ModsCategory";
-            modCategoryLayout.SetValue("_categoryName", catName);
+            modCategoryLayout.SetValue("_categoryNameTerm", catName);
             modCategoryLayout.SetValue("_categoryLayoutData", new List<CategoryLayoutData>());
             //modCategoryLayout = Mod.Assets.OfType<ControlMapping_CategoryLayoutData>().FirstOrDefault();
             if (!API.ConfigFilesystem.FileExists(CATEGORIES_FILE_PATH) || !API.ConfigFilesystem.FileExists(ACTIONS_FILE_PATH))
