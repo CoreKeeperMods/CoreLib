@@ -93,7 +93,11 @@ namespace CoreLib.Submodule.Entity.Patch
             int index = Manager.ui.GetCraftingCategoryWindowInfos().FindIndex(win => win == window) - 1;
 
             __result = index != -1 ? __instance.buildingSpecificUISettings[index].settings : 
-                new CraftingBuilding.CraftingUISettings(__instance.defaultUISettings.craftingUIBackgroundVariation, __instance.defaultUISettings.titles.ToArray());
+                new CraftingBuilding.CraftingUISettings
+                {
+                    craftingUIBackgroundVariation = __instance.defaultUISettings.craftingUIBackgroundVariation,
+                    titles = __instance.defaultUISettings.titles.ToList()
+                };
             return false;
         }
     }

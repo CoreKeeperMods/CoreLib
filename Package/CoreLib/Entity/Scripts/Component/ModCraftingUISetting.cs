@@ -18,8 +18,11 @@ namespace CoreLib.Submodule.Entity.Component
 
         public CraftingBuilding.CraftingUISettings GetCraftingUISetting()
         {
-            return new CraftingBuilding.CraftingUISettings(
-                craftingUIBackgroundVariation, titles.ToArray());
+            return new CraftingBuilding.CraftingUISettings
+            {
+                craftingUIBackgroundVariation = craftingUIBackgroundVariation,
+                titles = new List<LocalizedString>(titles)
+            };
         }
 
 
