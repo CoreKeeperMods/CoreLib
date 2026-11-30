@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.0.1] - 2026-12-01
+### Changes
+* Updated CoreLib to work with 1.3.1 ( @Orbless-GP )
+* Fixed issue where workbench generated adress was not determenistic ( @limoka @Orbless-GP, idea from @NeonWizard )
+* Added more utility classes to User Interface module ( @limoka )
+* Make equipment submodule work better ( @limoka )
+
 ## [5.0.0] - 2026-09-21
 ### Changes
 * Updated CoreLib to work with latest game version
